@@ -1,0 +1,30 @@
+{
+  "name": "VRChat Avatar Optimizer",
+  "id": "com.ddotjui.vrchat-avatar-optimizer.public",
+  "author": "DDotJui",
+  "url": "https://ddotjui.github.io/vrchat-avatar-optimizer-vpm/index.json",
+  "packages": {
+    "com.ddotjui.vrchat-avatar-optimizer": {
+      "versions": {
+        "0.2.0": {
+          "name": "com.ddotjui.vrchat-avatar-optimizer",
+          "displayName": "VRChat Avatar Optimizer",
+          "version": "0.2.0",
+          "description": "An editor package for non-destructive VRChat avatar optimization.",
+          "unity": "2022.3",
+          "unityRelease": "22f1",
+          "license": "MIT",
+          "author": {
+            "name": "DDotJui"
+          },
+          "vpmDependencies": {
+            "com.vrchat.avatars": "3.10.6",
+            "nadena.dev.ndmf": "1.15.1"
+          },
+          "url": "https://ddotjui.github.io/vrchat-avatar-optimizer-vpm/com.ddotjui.vrchat-avatar-optimizer-0.2.0.zip",
+          "zipSHA256": "0599b94fccd2120e05a5eeba42a0fec1ee93771686e5af4d236658d4a31eba0c"
+        }
+      }
+    }
+  }
+}
