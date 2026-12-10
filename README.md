@@ -35,6 +35,10 @@ VRChat 아바타의 삼각형 수와 텍스처 메모리를 줄일 후보를 Uni
 
 이슈에는 Unity·VRChat SDK·NDMF·도구 버전, 사용한 프리셋, 재현 단계와 Console의 관련 오류를 적어 주세요. 결과 창에 판정이 표시되면 **보고서 복사**의 내용도 남겨 주세요. [GitHub Issues에 남기기](https://github.com/DDotJui/vrchat-avatar-optimizer-vpm/issues)
 
+## 개발에 사용한 AI
+
+이 Unity Editor 도구는 C#으로 작성했습니다. 개발 과정에서 OpenAI Codex를 사용해 코드 구현, 테스트 작성, 문서 작업의 도움을 받았습니다.
+
 ## 기능별 메뉴
 
 설치 후 Unity 씬에서 아바타 루트를 선택하고 `Tools > VRChat Avatar Optimizer > Validate Preview Build`를 실행하면 NDMF 미리 보기와 메시 참조 변경 기록을 Console에서 확인할 수 있다.
