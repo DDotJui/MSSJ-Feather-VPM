@@ -2,12 +2,9 @@
 
 **아바타 루트에 Auto Optimizer를 추가하면 PC용 아바타를 빌드할 때마다 텍스처와 메시를 분석하고 최적화합니다.** 변경은 NDMF 빌드 복사본에만 적용합니다. 원본을 다시 빌드하려면 컴포넌트를 끄거나 제거하세요.
 
-[설치 페이지](https://ddotjui.github.io/vrchat-avatar-optimizer-vpm/) · [베타 다운로드](https://github.com/DDotJui/vrchat-avatar-optimizer-vpm/releases/tag/v0.3.0-beta.1) · [안정판 다운로드](https://github.com/DDotJui/vrchat-avatar-optimizer-vpm/releases/tag/v0.2.0) · [문제 신고](https://github.com/DDotJui/vrchat-avatar-optimizer-vpm/issues)
+[설치 페이지](https://ddotjui.github.io/vrchat-avatar-optimizer-vpm/) · [베타 다운로드](https://github.com/DDotJui/vrchat-avatar-optimizer-vpm/releases/tag/v0.3.0-beta.1) · [문제 신고](https://github.com/DDotJui/vrchat-avatar-optimizer-vpm/issues)
 
-| 설치할 버전 | 사용 방식 |
-| --- | --- |
-| **0.3.0-beta.1** | Auto Optimizer를 한 번 추가하면 매 빌드에 자동 적용됩니다. |
-| **0.2.0** | 분석 창에서 결과를 비교한 후 빌드 프로필을 직접 저장합니다. |
+현재 배포 버전은 **0.3.0-beta.1**입니다. 이전 0.2.0은 배포를 종료했습니다. 이미 설치한 프로젝트는 아래 안내에 따라 업데이트하세요.
 
 ## VCC에서 설치 또는 업데이트
 
@@ -19,8 +16,8 @@
    https://ddotjui.github.io/vrchat-avatar-optimizer-vpm/index.json
    ```
 
-2. 자동 최적화 베타를 사용하려면 **Settings → Packages → Show Pre-Release Packages**를 켭니다.
-3. **Projects → Manage Project**에서 **VRChat Avatar Optimizer**의 버전 목록을 열고 `0.3.0-beta.1`을 선택해 설치하거나 업데이트합니다. 안정판을 사용하려면 `0.2.0`을 선택하세요.
+2. **Settings → Packages → Show Pre-Release Packages**를 켭니다.
+3. **Projects → Manage Project**에서 **VRChat Avatar Optimizer**의 버전 목록을 열고 `0.3.0-beta.1`을 선택해 설치하거나 업데이트합니다.
 
 패키지가 보이지 않으면 **Selected Repos**에서 이 저장소가 켜져 있는지 확인하세요. NDMF를 찾을 수 없다면 [Nadena VPM 목록](https://vpm.nadena.dev/vpm.json)을 추가하세요. [VCC 저장소 등록 안내](https://vcc.docs.vrchat.com/guides/community-repositories/) · [베타 표시 안내](https://vcc.docs.vrchat.com/vpm/packages/#prerelease-packages)
 
@@ -51,7 +48,7 @@ Windows PC용 아바타를 대상으로 합니다. Unity 2022.3.22f1, Built-in R
 <details>
 <summary>수동 프로필과 세부 분석 메뉴</summary>
 
-기존 프로필 방식은 **Tools → VRChat Avatar Optimizer → Avatar Optimization**에서 분석과 미리 보기를 진행하고 검증한 프로필을 저장해 사용합니다. 자동 모드와 달리 프로필 저장 시에는 씬이나 프리팹의 설정이 바뀔 수 있습니다.
+고급 사용자는 **Tools → VRChat Avatar Optimizer → Avatar Optimization**에서 분석과 미리 보기를 진행하고 검증한 프로필을 저장할 수도 있습니다. 자동 모드와 달리 프로필 저장 시에는 씬이나 프리팹의 설정이 바뀔 수 있습니다.
 
 설치 후 Unity 씬에서 아바타 루트를 선택하고 `Tools > VRChat Avatar Optimizer > Validate Preview Build`를 실행하면 NDMF 미리 보기와 메시 참조 변경 기록을 Console에서 확인할 수 있다.
 
