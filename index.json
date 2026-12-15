@@ -6,6 +6,24 @@
   "packages": {
     "com.ddotjui.vrchat-avatar-optimizer": {
       "versions": {
+        "0.3.0-beta.7": {
+          "name": "com.ddotjui.vrchat-avatar-optimizer",
+          "displayName": "VRChat Avatar Optimizer",
+          "version": "0.3.0-beta.7",
+          "description": "Compare avatar texture and mesh memory, preview optimization and save optimized prefabs, or optimize automatically on NDMF build.",
+          "unity": "2022.3",
+          "unityRelease": "22f1",
+          "license": "MIT",
+          "author": {
+            "name": "DDotJui"
+          },
+          "vpmDependencies": {
+            "com.vrchat.avatars": "3.10.6",
+            "nadena.dev.ndmf": "1.15.1"
+          },
+          "url": "https://ddotjui.github.io/vrchat-avatar-optimizer-vpm/com.ddotjui.vrchat-avatar-optimizer-0.3.0-beta.7.zip",
+          "zipSHA256": "050436bf5ffbdce5669dba7679fa6820515a50b7673aa8baa77cea124a98f6bf"
+        },
         "0.3.0-beta.1": {
           "name": "com.ddotjui.vrchat-avatar-optimizer",
           "displayName": "VRChat Avatar Optimizer",

@@ -38,7 +38,7 @@ small{font-size:14px;color:var(--dim)}footer{border-top:1px solid var(--line)}b{
 <div class="address"><a id="url" href="index.json">https://ddotjui.github.io/vrchat-avatar-optimizer-vpm/index.json</a><button type="button" id="copy" aria-live="polite" hidden>주소 복사</button></div>
 <ol>
 <li><b>Settings → Packages → Show Pre-Release Packages</b>를 켭니다.</li>
-<li><b>Projects → Manage Project</b>에서 VRChat Avatar Optimizer의 <b>0.3.0-beta.1</b>을 선택합니다.</li>
+<li><b>Projects → Manage Project</b>에서 VRChat Avatar Optimizer의 <b>0.3.0-beta.7</b>을 선택합니다.</li>
 </ol>
 </section>
 <section>
@@ -48,12 +48,22 @@ small{font-size:14px;color:var(--dim)}footer{border-top:1px solid var(--line)}b{
 <li><b>Add Component → VRChat Avatar Optimizer → Auto Optimizer</b>를 추가합니다.</li>
 <li>평소처럼 SDK에서 PC용으로 빌드하세요. 텍스처 절감 후보를 먼저 검사하고, 토글과 물리 참조를 보호하면서 미사용 메시와 본을 정리합니다.</li>
 </ol>
-<aside><b>0.2.0은 배포를 종료했습니다.</b> 업데이트 후 연결된 기존 프로필을 Inspector의 <b>Profile → None</b>으로 비워 자동 모드로 전환하세요. 원본으로 다시 빌드하려면 컴포넌트를 끄거나 제거하세요.</aside>
+<aside>자체 최적화 기능을 사용하므로 AAO를 따로 설치할 필요가 없습니다. 원본 상태로 다시 빌드하려면 컴포넌트를 끄거나 제거하세요.</aside>
 <p>베타는 합성 아바타로 검증했습니다. 업로드 전 <b>Build &amp; Test</b>에서 표정과 의상, 물리 동작을 확인하세요. 빌드 시간과 절감량은 아바타마다 다릅니다.</p>
 </section>
 <section>
+<h2>메모리 비교와 프리팹 저장</h2>
+<p>아바타를 선택하고 <b>Tools → VRCAvatarOptimizer → Avatar Optimizer</b>를 여세요. 컴포넌트를 추가하지 않아도 미리보기와 프리팹 저장을 사용할 수 있습니다.</p>
+<ol>
+<li><b>최적화 미리보기</b>로 텍스처·메시별 메모리를 비교합니다.</li>
+<li><b>에셋 상세 → 텍스처</b>에서 축소 추천과 사용처를 확인하고 원하는 해상도를 선택합니다.</li>
+<li><b>최적화 프리팹 저장</b>을 누르면 별도 프리팹이 저장되고 Hierarchy에 추가됩니다. 수동 해상도는 미리보기와 새 프리팹에만 적용됩니다.</li>
+</ol>
+<aside><b>최적화 결과 로그</b><br>빌드나 프리팹 저장에 성공하면 17개 지표의 전후 수치가 표시됩니다. <b>Tools → VRCAvatarOptimizer → Optimization Metrics</b>에서 켜고 끌 수 있습니다.</aside>
+</section>
+<section>
 <h2>베타 다운로드</h2>
-<div class="downloads"><b>0.3.0-beta.1 · 자동 최적화</b><span><a href="com.ddotjui.vrchat-avatar-optimizer-0.3.0-beta.1.zip">ZIP</a><a href="com.ddotjui.vrchat-avatar-optimizer-0.3.0-beta.1.zip.sha256">SHA-256</a><a href="https://github.com/DDotJui/vrchat-avatar-optimizer-vpm/releases/tag/v0.3.0-beta.1">변경 사항</a></span></div>
+<div class="downloads"><b>0.3.0-beta.7 · 메모리 비교 및 결과 로그</b><span><a href="com.ddotjui.vrchat-avatar-optimizer-0.3.0-beta.7.zip">ZIP</a><a href="com.ddotjui.vrchat-avatar-optimizer-0.3.0-beta.7.zip.sha256">SHA-256</a><a href="https://github.com/DDotJui/vrchat-avatar-optimizer-vpm/releases/tag/v0.3.0-beta.7">변경 사항</a></span></div>
 <p><small>검증 환경 · Windows PC / Unity 2022.3.22f1 / VRChat SDK Avatars 3.10.6 / NDMF 1.15.1</small></p>
 </section>
 <footer><span>DDotJui · MIT License</span><a href="https://github.com/DDotJui/vrchat-avatar-optimizer-vpm/issues">문제 신고</a></footer>
