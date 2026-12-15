@@ -1,45 +1,57 @@
 # VRChat Avatar Optimizer
 
-VRChat 아바타의 삼각형 수와 텍스처 메모리를 줄일 후보를 Unity Editor에서 비교하는 도구입니다. 결과를 검토하고 빌드 프로필을 저장하면 NDMF가 아바타를 빌드할 때 복제본에 교체 에셋을 적용합니다.
+**아바타 루트에 Auto Optimizer를 추가하면 PC용 아바타를 빌드할 때마다 텍스처와 메시를 분석하고 최적화합니다.** 변경은 NDMF 빌드 복사본에만 적용합니다. 원본을 다시 빌드하려면 컴포넌트를 끄거나 제거하세요.
 
-[설치 페이지](https://ddotjui.github.io/vrchat-avatar-optimizer-vpm/) · [릴리스](https://github.com/DDotJui/vrchat-avatar-optimizer-vpm/releases/tag/v0.2.0) · [GitHub Issues](https://github.com/DDotJui/vrchat-avatar-optimizer-vpm/issues)
+[설치 페이지](https://ddotjui.github.io/vrchat-avatar-optimizer-vpm/) · [베타 다운로드](https://github.com/DDotJui/vrchat-avatar-optimizer-vpm/releases/tag/v0.3.0-beta.1) · [안정판 다운로드](https://github.com/DDotJui/vrchat-avatar-optimizer-vpm/releases/tag/v0.2.0) · [문제 신고](https://github.com/DDotJui/vrchat-avatar-optimizer-vpm/issues)
 
-## VCC로 설치
+| 설치할 버전 | 사용 방식 |
+| --- | --- |
+| **0.3.0-beta.1** | Auto Optimizer를 한 번 추가하면 매 빌드에 자동 적용됩니다. |
+| **0.2.0** | 분석 창에서 결과를 비교한 후 빌드 프로필을 직접 저장합니다. |
 
-0.2.0의 검증 환경은 Windows, Unity 2022.3.22f1, Built-in Render Pipeline, VRChat SDK Avatars 3.10.6, NDMF 1.15.1입니다. 최적화한 빌드 프로필은 PC 아바타에 적용합니다.
+## VCC에서 설치 또는 업데이트
 
-1. **VRChat Creator Companion → Settings → Packages → Add Repository**를 엽니다. 아래 공개 목록 주소를 입력하고 저장소 추가를 확인합니다.
+이미 이 저장소를 등록했다면 **2단계**부터 진행하세요.
+
+1. VRChat Creator Companion의 **Settings → Packages → Add Repository**에서 다음 주소를 등록합니다.
 
    ```text
    https://ddotjui.github.io/vrchat-avatar-optimizer-vpm/index.json
    ```
 
-2. **Projects → Manage Project**에서 작업할 아바타 프로젝트를 선택하고 `VRChat Avatar Optimizer` 0.2.0을 설치합니다. 목록에서 패키지가 보이지 않으면 **Selected Repos**에서 `VRChat Avatar Optimizer`를 켭니다. [VCC 저장소 추가 가이드](https://vcc.docs.vrchat.com/guides/community-repositories/)
-3. NDMF를 찾을 수 없으면 Nadena VPM 목록을 같은 방법으로 등록하고 설치를 다시 시도합니다. [Nadena VPM 목록](https://vpm.nadena.dev/vpm.json)
+2. 자동 최적화 베타를 사용하려면 **Settings → Packages → Show Pre-Release Packages**를 켭니다.
+3. **Projects → Manage Project**에서 **VRChat Avatar Optimizer**의 버전 목록을 열고 `0.3.0-beta.1`을 선택해 설치하거나 업데이트합니다. 안정판을 사용하려면 `0.2.0`을 선택하세요.
 
-## 첫 최적화
+패키지가 보이지 않으면 **Selected Repos**에서 이 저장소가 켜져 있는지 확인하세요. NDMF를 찾을 수 없다면 [Nadena VPM 목록](https://vpm.nadena.dev/vpm.json)을 추가하세요. [VCC 저장소 등록 안내](https://vcc.docs.vrchat.com/guides/community-repositories/) · [베타 표시 안내](https://vcc.docs.vrchat.com/vpm/packages/#prerelease-packages)
 
-1. Unity 씬에서 `VRCAvatarDescriptor`가 있는 아바타를 선택하고 **Tools → VRChat Avatar Optimizer → Avatar Optimization**을 엽니다. `Language / 언어`에서 화면 언어를 선택합니다.
-2. **분석**으로 PC Rank와 보호 의존성을 확인합니다. 처음에는 **균형** 프리셋으로 시작하고, 얼굴이나 문양을 보호하려면 빌드에 유지되는 렌더러나 본을 **보호 영역**에 지정합니다.
-3. **최적화 탐색·검증**을 실행합니다. 삼각형 및 텍스처 비용의 변화와 렌더·와이어프레임·UV0·오차 이미지를 확인합니다.
-4. 결과가 적합하면 **검증·저장 및 빌드 적용**을 눌러 프로필을 저장하고 씬이나 프리팹을 저장합니다. 이후 `Validate Configured Build` 메뉴에서 적용 결과를 다시 검증할 수 있습니다.
-5. 기본 빌드 설정으로 돌아가려면 **기본 빌드 복구**를 누르고 씬이나 프리팹을 저장합니다.
+## 자동 최적화 사용법
 
-## 결과 해석과 문제 해결
+1. Unity Hierarchy에서 **VRC Avatar Descriptor**가 있는 아바타 루트를 선택합니다.
+2. **Add Component → VRChat Avatar Optimizer → Auto Optimizer**를 추가합니다. Inspector에서 텍스처·메시·스킨 본 집계를 확인할 수 있습니다.
+3. 평소처럼 VRChat SDK에서 PC용 빌드 또는 업로드를 진행합니다. 별도 분석 버튼을 누르거나 프로필을 저장할 필요가 없습니다.
 
-- **검증을 통과한 후보가 없을 때**는 결과에 표시된 제외 이유를 확인합니다. 투명 재질, 애니메이션으로 바뀌는 재질, 검증하기 어려운 의존성은 별도 검토 대상이 될 수 있습니다.
-- **저장 후 아바타나 빌드 설정을 바꿨을 때**는 새 입력으로 탐색·검증을 다시 실행하고 프로필을 저장합니다.
-- **Rank와 타이밍**은 Unity Editor의 SDK 지표와 미리 보기 측정값입니다. 실제 VRChat 프레임 시간과 Quest·Android 결과는 별도 검증이 필요합니다.
+> **0.2.0 사용자** · 이전 빌드 프로필이 연결돼 있다면 Inspector에서 **Profile → None**으로 비워 자동 모드로 전환하세요. 수동 프로필 방식을 계속 사용하려면 업데이트한 버전으로 프로필을 다시 검증하고 저장하세요.
 
-## 문제 신고와 문의
+**복구**하려면 Auto Optimizer를 끄거나 제거하고 다시 빌드합니다. 이미 업로드한 아바타는 다음 업로드 때 바뀝니다.
 
-이슈에는 Unity·VRChat SDK·NDMF·도구 버전, 사용한 프리셋, 재현 단계와 Console의 관련 오류를 적어 주세요. 결과 창에 판정이 표시되면 **보고서 복사**의 내용도 남겨 주세요. [GitHub Issues에 남기기](https://github.com/DDotJui/vrchat-avatar-optimizer-vpm/issues)
+## 빌드에서 달라지는 점
 
-## 개발에 사용한 AI
+- 아바타의 비활성 오브젝트와 애니메이션 참조를 포함해 다시 분석합니다. 텍스처 메모리 절감 후보부터 확인하고, 빌드 도중 추가된 재질도 조건에 따라 검사합니다.
+- 메시 축소와 중복 메시 공유를 검증합니다. 사용하지 않는 렌더러·메시 필터, 스킨 본 연결과 다른 참조가 없는 말단 본을 정리합니다.
+- 토글되는 의상, 휴머노이드 본, PhysBone, 제약과 앵커 등에서 참조하는 항목을 보호합니다. 사용 여부나 품질을 확인할 수 없으면 원래 상태를 유지합니다.
 
-이 Unity Editor 도구는 C#으로 작성했습니다. 개발 과정에서 OpenAI Codex를 사용해 코드 구현, 테스트 작성, 문서 작업의 도움을 받았습니다.
+아바타에 따라 빌드 시간이 늘어날 수 있으며, 용량 감소나 성능 등급 상승이 보장되지는 않습니다. Play Mode에서는 자동 탐색을 생략합니다.
 
-## 기능별 메뉴
+## 지원 및 검증 범위
+
+Windows PC용 아바타를 대상으로 합니다. Unity 2022.3.22f1, Built-in Render Pipeline, VRChat SDK Avatars 3.10.6, NDMF 1.15.1에서 합성 아바타로 빌드와 복구를 검사했습니다. AAO 1.9.25가 설치된 환경도 검사했습니다. AAO는 필수 의존성이 아닙니다.
+
+베타에서는 실제 업로드 전에 SDK **Build & Test**로 표정, 의상 전환, 물리 동작을 확인하세요. 모든 아바타의 인게임 동작이나 Android·Quest 빌드는 검증하지 않았습니다.
+
+<details>
+<summary>수동 프로필과 세부 분석 메뉴</summary>
+
+기존 프로필 방식은 **Tools → VRChat Avatar Optimizer → Avatar Optimization**에서 분석과 미리 보기를 진행하고 검증한 프로필을 저장해 사용합니다. 자동 모드와 달리 프로필 저장 시에는 씬이나 프리팹의 설정이 바뀔 수 있습니다.
 
 설치 후 Unity 씬에서 아바타 루트를 선택하고 `Tools > VRChat Avatar Optimizer > Validate Preview Build`를 실행하면 NDMF 미리 보기와 메시 참조 변경 기록을 Console에서 확인할 수 있다.
 
@@ -75,6 +87,10 @@ UV·재질 후보를 검사할 렌더러를 지정할 수 있습니다. Generic 
 
 Target Rank에서는 VRChat PC 목표의 항목별 예산과 적용 후 남은 병목을 확인한다. Unity 미리 보기의 CPU 카메라 시간, GPU 불투명 패스 시간, GPU 렌더·읽기 완료 시간도 표시한다. 기존 `Analyze Combined Optimization`과 `Optimize for Target Rank` 메뉴에서도 같은 창을 열 수 있다.
 
-## 라이선스
+</details>
 
-VRChat Avatar Optimizer는 MIT 라이선스로 배포됩니다. [MIT 라이선스](LICENSE)
+## 문제 신고와 라이선스
+
+[GitHub Issues](https://github.com/DDotJui/vrchat-avatar-optimizer-vpm/issues)에 Unity, SDK, NDMF, 패키지 버전과 재현 순서, 관련 오류만 남겨 주세요. 개인정보, 로컬 경로, 유료 에셋과 아바타 원본은 공유하지 마세요.
+
+[MIT 라이선스](LICENSE)로 배포합니다. 제3자 라이선스는 패키지의 `THIRD_PARTY_NOTICES.md`를 확인하세요. 개발 과정에서 OpenAI Codex를 코드 구현, 테스트 작성, 문서 작업에 사용했습니다.

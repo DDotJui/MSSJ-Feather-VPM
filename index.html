@@ -1,8 +1,81 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8">
+<html lang="ko">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VRChat Avatar Optimizer</title>
+<title>VRChat Avatar Optimizer · VCC 설치</title>
+<meta name="description" content="아바타 루트에 Auto Optimizer를 추가하면 PC 빌드 시 텍스처와 메시를 분석하고 빌드 복사본만 최적화합니다.">
+<style>
+:root{color-scheme:dark;--mint:#75ebcf;--line:#303d49;--dim:#b2bfcc}
+*{box-sizing:border-box}body{margin:0;color:#f0f5fa;background:#0c1118;font:16px/1.7 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:900px;margin:auto;padding:0 6% 36px}nav,footer,.bar,.downloads{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav,footer{font-size:14px;padding:22px 0;color:var(--dim)}nav{border-bottom:1px solid var(--line)}nav strong{color:var(--mint);letter-spacing:.07em}
+a{color:var(--mint);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}header{padding:46px 0 23px}
+h1,h2,p{margin:0}h1{font-size:clamp(36px,6vw,56px);letter-spacing:-.05em;line-height:1.1}
+h2{font-size:22px;line-height:1.4;letter-spacing:-.035em}p{color:var(--dim);margin-top:13px}
+section{margin:28px 0}.panel{background:#141e27;border:1px solid #344c56;padding:clamp(17px,4vw,30px);border-radius:16px;margin:0}
+.action,button{font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;padding:10px 16px;border-radius:8px;border:1px solid var(--mint);color:#06231e;background:var(--mint)}
+.action:hover,button:hover{filter:brightness(1.09)}button{background:transparent;color:var(--mint);padding:6px 12px}
+.address{display:flex;align-items:center;flex-wrap:wrap;gap:10px;background:#0b141d;margin:18px 0;padding:12px 15px;border-radius:9px}
+.address a{flex:1 1 290px;min-width:0;color:#d5e2ed;font:14px/1.55 ui-monospace,monospace;user-select:all}
+ol{padding-left:1.4em;margin-bottom:0}li{padding:4px 0 4px 4px}li::marker{color:var(--mint);font-weight:bold}
+aside{margin:16px 0;padding:1px 0 1px 16px;border-left:3px solid var(--mint);color:var(--dim);font-size:15px}
+.downloads{padding:15px 0;border-bottom:1px solid var(--line)}.downloads span{display:flex;gap:18px;font-size:15px}
+small{font-size:14px;color:var(--dim)}footer{border-top:1px solid var(--line)}b{color:#f0f5fa}
+@media(min-width:900px){main{padding-inline:40px}}
+</style>
+</head>
+<body>
+<main>
+<nav><strong>DDotJui / VPM</strong><a href="https://github.com/DDotJui/vrchat-avatar-optimizer-vpm">GitHub 사용 설명서 ↗</a></nav>
+<header>
 <h1>VRChat Avatar Optimizer</h1>
-<p>Add <a href="index.json">https://ddotjui.github.io/vrchat-avatar-optimizer-vpm/index.json</a> in Creator Companion.</p>
-<p><a href="com.ddotjui.vrchat-avatar-optimizer-0.2.0.zip">Download 0.2.0 ZIP</a> · <a href="com.ddotjui.vrchat-avatar-optimizer-0.2.0.zip.sha256">SHA-256</a></p>
+<p>아바타에 <b>Auto Optimizer</b>를 추가하면 PC 빌드마다 텍스처와 메시를 분석합니다. 검증된 변경은 빌드 복사본에만 적용하고 원본은 그대로 둡니다.</p>
+</header>
+<section class="panel">
+<div class="bar"><h2>VCC로 설치하기</h2><a class="action" href="vcc://vpm/addRepo?url=https%3A%2F%2Fddotjui.github.io%2Fvrchat-avatar-optimizer-vpm%2Findex.json">VCC에 저장소 추가</a></div>
+<p>VCC가 열리지 않으면 <b>Settings → Packages → Add Repository</b>에 아래 주소를 입력하세요. 이미 등록했다면 다음 단계부터 진행하세요.</p>
+<div class="address"><a id="url" href="index.json">https://ddotjui.github.io/vrchat-avatar-optimizer-vpm/index.json</a><button type="button" id="copy" aria-live="polite" hidden>주소 복사</button></div>
+<ol>
+<li>베타를 설치하려면 <b>Settings → Packages → Show Pre-Release Packages</b>를 켭니다.</li>
+<li><b>Projects → Manage Project</b>에서 VRChat Avatar Optimizer의 <b>0.3.0-beta.1</b>을 선택합니다.</li>
+</ol>
+</section>
+<section>
+<h2>컴포넌트 하나로 자동 최적화</h2>
+<ol>
+<li>Unity에서 <b>VRC Avatar Descriptor</b>가 있는 아바타 루트를 선택합니다.</li>
+<li><b>Add Component → VRChat Avatar Optimizer → Auto Optimizer</b>를 추가합니다.</li>
+<li>평소처럼 SDK에서 PC용으로 빌드하세요. 텍스처 절감 후보를 먼저 검사하고, 토글과 물리 참조를 보호하면서 미사용 메시와 본을 정리합니다.</li>
+</ol>
+<aside><b>0.2.0에서 업데이트했다면</b> 연결된 기존 프로필을 Inspector의 <b>Profile → None</b>으로 비워 자동 모드로 전환하세요. 원본으로 다시 빌드하려면 컴포넌트를 끄거나 제거하세요.</aside>
+<p>베타는 합성 아바타로 검증했습니다. 업로드 전 <b>Build &amp; Test</b>에서 표정과 의상, 물리 동작을 확인하세요. 빌드 시간과 절감량은 아바타마다 다릅니다.</p>
+</section>
+<section>
+<h2>버전별 다운로드</h2>
+<div class="downloads"><b>0.3.0-beta.1 · 자동 최적화</b><span><a href="com.ddotjui.vrchat-avatar-optimizer-0.3.0-beta.1.zip">ZIP</a><a href="com.ddotjui.vrchat-avatar-optimizer-0.3.0-beta.1.zip.sha256">SHA-256</a><a href="https://github.com/DDotJui/vrchat-avatar-optimizer-vpm/releases/tag/v0.3.0-beta.1">변경 사항</a></span></div>
+<div class="downloads"><b>0.2.0 · 안정판 · 수동 프로필</b><span><a href="com.ddotjui.vrchat-avatar-optimizer-0.2.0.zip">ZIP</a><a href="com.ddotjui.vrchat-avatar-optimizer-0.2.0.zip.sha256">SHA-256</a><a href="https://github.com/DDotJui/vrchat-avatar-optimizer-vpm/releases/tag/v0.2.0">변경 사항</a></span></div>
+<p><small>검증 환경 · Windows PC / Unity 2022.3.22f1 / VRChat SDK Avatars 3.10.6 / NDMF 1.15.1</small></p>
+</section>
+<footer><span>DDotJui · MIT License</span><a href="https://github.com/DDotJui/vrchat-avatar-optimizer-vpm/issues">문제 신고</a></footer>
+</main>
+<script>
+const button = document.getElementById('copy');
+if (navigator.clipboard) {
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    const link = document.getElementById('url');
+    try {
+      await navigator.clipboard.writeText(link.textContent);
+      button.textContent = '복사 완료';
+    } catch {
+      const selection = window.getSelection();
+      selection.selectAllChildren(link);
+      button.textContent = '주소를 직접 복사하세요';
+    }
+    window.setTimeout(() => { button.textContent = '주소 복사'; }, 2500);
+  });
+}
+</script>
+</body>
 </html>
