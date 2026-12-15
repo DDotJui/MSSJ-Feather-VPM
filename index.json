@@ -1,11 +1,29 @@
 {
-  "name": "VRChat Avatar Optimizer",
+  "name": "MS Feather",
   "id": "com.ddotjui.vrchat-avatar-optimizer.public",
-  "author": "DDotJui",
+  "author": "EFiNA",
   "url": "https://ddotjui.github.io/vrchat-avatar-optimizer-vpm/index.json",
   "packages": {
     "com.ddotjui.vrchat-avatar-optimizer": {
       "versions": {
+        "0.3.0-beta.9": {
+          "name": "com.ddotjui.vrchat-avatar-optimizer",
+          "displayName": "MS Feather",
+          "version": "0.3.0-beta.9",
+          "description": "Non-destructive VRChat avatar optimization for Windows PC. Compare texture and mesh memory, save optimized prefabs and view results in SDK builds or Gesture Manager via NDMF.",
+          "unity": "2022.3",
+          "unityRelease": "22f1",
+          "license": "MIT",
+          "author": {
+            "name": "EFiNA"
+          },
+          "vpmDependencies": {
+            "com.vrchat.avatars": "3.10.6",
+            "nadena.dev.ndmf": "1.15.1"
+          },
+          "url": "https://ddotjui.github.io/vrchat-avatar-optimizer-vpm/com.ddotjui.vrchat-avatar-optimizer-0.3.0-beta.9.zip",
+          "zipSHA256": "94fdc361b5511c77f744d9fa6a24d92811b4aa71a23afda1f429bb6348d0bf8b"
+        },
         "0.3.0-beta.7": {
           "name": "com.ddotjui.vrchat-avatar-optimizer",
           "displayName": "VRChat Avatar Optimizer",
