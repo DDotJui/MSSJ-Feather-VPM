@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1318">
-<title>MS Feather by EFiNA · VRChat 아바타 최적화 도구</title>
-<meta name="description" content="VRChat 아바타의 텍스처와 메시를 원본 변경 없이 최적화하세요. VCC에서 MS Feather를 설치하거나 기존 VRChat Avatar Optimizer를 업데이트할 수 있습니다.">
+<title>MSSJ-Feather by EFiNA · VRChat 아바타 최적화 도구</title>
+<meta name="description" content="VRChat 아바타의 텍스처와 메시를 원본 변경 없이 최적화하세요. MSSJ-Feather의 새 VCC 주소와 설치 방법을 확인하세요.">
 <style>
 :root {
   color-scheme: dark;
@@ -97,7 +97,7 @@ footer { border-top: 1px solid var(--rule) }
   .address { padding: .85rem }
 }
 @media (max-width: 410px) {
-  h1 { font-size: 10vw }
+  h1 { font-size: 9vw }
   .label { font-size: .72rem }
   .art { top: 1.6rem }
   .panel { padding: 1.05rem }
@@ -126,13 +126,13 @@ footer { border-top: 1px solid var(--rule) }
       </svg>
       EFiNA
     </span>
-    <a href="https://github.com/DDotJui/vrchat-avatar-optimizer-vpm#readme">GitHub 사용 설명서 ↗</a>
+    <a href="https://github.com/DDotJui/MSSJ-Feather-VPM#readme">GitHub 사용 설명서 ↗</a>
   </nav>
 
   <header>
     <div>
       <p class="label">VRChat · Windows PC</p>
-      <h1>MS Feather</h1>
+      <h1>MSSJ-Feather</h1>
       <p>아바타를 빌드할 때 텍스처와 메시를 자동으로 최적화합니다. 검증을 통과한 변경만 빌드 복사본에 적용해 원본을 보존합니다.</p>
     </div>
     <svg class="art" viewBox="0 0 280 234" aria-hidden="true">
@@ -146,23 +146,23 @@ footer { border-top: 1px solid var(--rule) }
   <section class="panel" aria-labelledby="install">
     <div class="row">
       <h2 id="install">VCC 설치 및 업데이트</h2>
-      <a class="install" href="vcc://vpm/addRepo?url=https%3A%2F%2Fddotjui.github.io%2Fvrchat-avatar-optimizer-vpm%2Findex.json">
+      <a class="install" href="vcc://vpm/addRepo?url=https%3A%2F%2Fddotjui.github.io%2FMSSJ-Feather-VPM%2Findex.json">
         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
           <path d="M2 9h14M9 2v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
         </svg>
         VCC에 저장소 추가
       </a>
     </div>
-    <p class="upgrade"><b>VRChat Avatar Optimizer</b>의 새 이름은 <b>MS Feather</b>입니다. 기존 사용자는 저장소를 다시 등록할 필요 없이 <b>2단계</b>부터 진행하세요.</p>
+    <p class="upgrade"><b>VCC 저장소 주소가 변경되었습니다.</b> 이전 주소를 사용했다면 Settings → Packages에서 기존 저장소만 제거하고 새 주소를 등록하세요. 아바타의 컴포넌트와 설정은 유지됩니다.</p>
     <ol>
       <li>위 버튼으로 저장소를 추가하세요. VRChat Creator Companion이 열리지 않으면 <b>Settings → Packages → Add Repository</b>에 아래 주소를 입력하세요.
         <div class="address">
-          <a id="url" href="index.json">https://ddotjui.github.io/vrchat-avatar-optimizer-vpm/index.json</a>
+          <a id="url" href="index.json">https://ddotjui.github.io/MSSJ-Feather-VPM/index.json</a>
           <button class="copy" type="button" id="copy" aria-live="polite" hidden>주소 복사</button>
         </div>
       </li>
       <li><b>Settings → Packages → Show Pre-Release Packages</b>를 켜세요.</li>
-      <li><b>Projects → Manage Project</b>에서 <b>MS Feather</b>를 찾아 <b>0.3.0-beta.9</b> 버전을 설치하거나 업데이트하세요.</li>
+      <li><b>Projects → Manage Project</b>에서 <b>MSSJ-Feather</b>를 찾아 <b>0.3.0-beta.10</b> 버전을 설치하거나 업데이트하세요.</li>
     </ol>
   </section>
 
@@ -171,17 +171,17 @@ footer { border-top: 1px solid var(--rule) }
     <dl>
       <div>
         <dt>빌드 시 자동 최적화</dt>
-        <dd><b>Add Component → MS Feather → Auto Optimizer</b>
+        <dd><b>Add Component → MSSJ-Feather → Auto Optimizer</b>
           VRC Avatar Descriptor가 있는 아바타 루트에 추가한 뒤 SDK에서 PC용으로 빌드하세요. 원본 상태로 다시 빌드하려면 컴포넌트를 끄거나 제거하세요.</dd>
       </div>
       <div>
         <dt>미리보기와 프리팹 저장</dt>
-        <dd><b>Tools → MS Feather → Avatar Optimizer</b>
+        <dd><b>Tools → MSSJ-Feather → Avatar Optimizer</b>
           텍스처와 메시의 예상 메모리를 비교하고 최적화된 프리팹을 Hierarchy에 추가할 수 있습니다. 직접 지정한 텍스처 해상도는 미리보기와 새 프리팹에만 적용됩니다.</dd>
       </div>
       <div>
         <dt>결과 로그 켜기와 끄기</dt>
-        <dd><b>Tools → MS Feather → Optimization Metrics</b>
+        <dd><b>Tools → MSSJ-Feather → Optimization Metrics</b>
           빌드나 프리팹 저장에 성공하면 결과 창과 Console에서 17개 지표의 전후 수치를 확인할 수 있습니다. 로그를 꺼도 최적화는 계속됩니다.</dd>
       </div>
       <div>
@@ -194,11 +194,11 @@ footer { border-top: 1px solid var(--rule) }
 
   <section class="release" aria-labelledby="download">
     <div class="row">
-      <h2 id="download">MS Feather 0.3.0-beta.9</h2>
+      <h2 id="download">MSSJ-Feather 0.3.0-beta.10</h2>
       <div class="links">
-        <a href="https://github.com/DDotJui/vrchat-avatar-optimizer-vpm/releases/tag/v0.3.0-beta.9">변경 사항 ↗</a>
-        <a href="com.ddotjui.vrchat-avatar-optimizer-0.3.0-beta.9.zip" download>ZIP 다운로드</a>
-        <a href="com.ddotjui.vrchat-avatar-optimizer-0.3.0-beta.9.zip.sha256" download>SHA-256</a>
+        <a href="https://github.com/DDotJui/MSSJ-Feather-VPM/releases/tag/v0.3.0-beta.10">변경 사항 ↗</a>
+        <a href="com.ddotjui.vrchat-avatar-optimizer-0.3.0-beta.10.zip" download>ZIP 다운로드</a>
+        <a href="com.ddotjui.vrchat-avatar-optimizer-0.3.0-beta.10.zip.sha256" download>SHA-256</a>
       </div>
     </div>
     <p>검증 환경 · Windows PC / Unity 2022.3.22f1 / VRChat SDK Avatars 3.10.6 / NDMF 1.15.1 / Gesture Manager 3.9.9 (선택)</p>
@@ -206,8 +206,8 @@ footer { border-top: 1px solid var(--rule) }
   </section>
 
   <footer>
-    <span>MS Feather by EFiNA · MIT License</span>
-    <a href="https://github.com/DDotJui/vrchat-avatar-optimizer-vpm/issues">문제 신고 ↗</a>
+    <span>MSSJ-Feather by EFiNA · MIT License</span>
+    <a href="https://github.com/DDotJui/MSSJ-Feather-VPM/issues">문제 신고 ↗</a>
   </footer>
 </main>
 <script>
