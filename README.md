@@ -4,7 +4,7 @@
 
 아바타에 **Auto Optimizer** 하나만 추가하세요. VRChat SDK로 빌드할 때마다 MSSJ-Feather가 텍스처와 메시를 분석하고, 검증을 통과한 변경만 빌드 복사본에 적용합니다. 원본 아바타와 에셋은 그대로 남습니다.
 
-[**VCC로 설치하기**](https://ddotjui.github.io/MSSJ-Feather-VPM/) · [첫 정식 릴리스 1.0.0](https://github.com/DDotJui/MSSJ-Feather-VPM/releases/tag/v1.0.0) · [문제 신고](https://github.com/DDotJui/MSSJ-Feather-VPM/issues)
+[**VCC로 설치하기**](https://ddotjui.github.io/MSSJ-Feather-VPM/) · [릴리스 1.0.1](https://github.com/DDotJui/MSSJ-Feather-VPM/releases/tag/v1.0.1) · [문제 신고](https://github.com/DDotJui/MSSJ-Feather-VPM/issues)
 
 ## VCC로 설치하기
 
@@ -15,9 +15,15 @@
    ```
 
 2. **Projects**에서 아바타 프로젝트의 **Manage Project**를 여세요.
-3. **MSSJ-Feather**를 검색하고 **1.0.0**을 설치하세요.
+3. **MSSJ-Feather**를 검색하고 **1.0.1**을 설치하세요.
 
 패키지가 보이지 않으면 **Selected Repos**에서 **MSSJ-Feather**가 선택되어 있는지 확인하세요. NDMF를 찾을 수 없다면 [Nadena VPM 목록](https://vpm.nadena.dev/vpm.json)을 등록하세요.
+
+### SDK와 NDMF 호환성
+
+MSSJ-Feather 1.0.1은 VRChat SDK Avatars 3.10.6 이상 3.11.0 미만과 NDMF 1.15.1 이상 1.16.0 미만의 정식 버전을 지원합니다. SDK Base와 Avatars는 같은 버전을 사용하세요.
+
+**패키지 버전 충돌이 표시된다면** 변경을 취소하고 저장소 목록을 새로 고친 뒤 MSSJ-Feather를 먼저 **1.0.1**로 업데이트하세요. 그다음 SDK와 NDMF 업데이트를 다시 선택하세요.
 
 ## 빌드할 때 자동으로 최적화하기
 
@@ -57,7 +63,7 @@ NDMF는 아바타를 연결하기 전에 빌드합니다. 활성 Auto Optimizer�
 
 ## 검증 환경과 라이선스
 
-Windows PC, Unity 2022.3.22f1, VRChat SDK Avatars 3.10.6, NDMF 1.15.1, Gesture Manager 3.9.9 환경에서 합성 아바타로 검사했습니다. 실제 업로드와 인게임 동작은 검증하지 않았습니다.
+Windows PC와 Unity 2022.3.22f1에서 합성 아바타로 검사했습니다. SDK Avatars·Base 3.10.6과 NDMF 1.15.1, SDK 3.10.7과 NDMF 1.15.3을 각각 확인했습니다. 실제 업로드와 인게임 동작은 검증하지 않았습니다.
 
 [문제 신고](https://github.com/DDotJui/MSSJ-Feather-VPM/issues) 시 Unity, SDK, NDMF, 패키지 버전과 재현 순서, 관련 오류를 적어 주세요. 개인정보, 로컬 경로, 유료 에셋과 아바타 원본은 제외해 주세요.
 

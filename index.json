@@ -6,6 +6,24 @@
   "packages": {
     "com.ddotjui.vrchat-avatar-optimizer": {
       "versions": {
+        "1.0.1": {
+          "name": "com.ddotjui.vrchat-avatar-optimizer",
+          "displayName": "MSSJ-Feather",
+          "version": "1.0.1",
+          "description": "Windows PC용 VRChat 아바타 최적화 도구입니다. Auto Optimizer를 추가하면 원본을 보존하면서 빌드 시 텍스처와 메시를 자동으로 최적화합니다. Unity에서 메모리 변화를 비교하고 최적화한 프리팹을 저장할 수 있습니다.",
+          "unity": "2022.3",
+          "unityRelease": "22f1",
+          "license": "MIT",
+          "author": {
+            "name": "EFiNA"
+          },
+          "vpmDependencies": {
+            "com.vrchat.avatars": ">=3.10.6 <3.11.0",
+            "nadena.dev.ndmf": ">=1.15.1 <1.16.0"
+          },
+          "url": "https://ddotjui.github.io/MSSJ-Feather-VPM/MSSJ-Feather-1.0.1.zip",
+          "zipSHA256": "4f2d7c75a1832b8210cc028440bf9b97b1ebe90837b131f20ab70130e8320722"
+        },
         "1.0.0": {
           "name": "com.ddotjui.vrchat-avatar-optimizer",
           "displayName": "MSSJ-Feather",
