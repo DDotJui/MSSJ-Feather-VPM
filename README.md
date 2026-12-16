@@ -1,53 +1,43 @@
 # MSSJ-Feather
 
-**EFiNA**가 만든 VRChat 아바타 최적화 도구입니다. 버전 0.3.0-beta.10부터 제품 이름과 VCC 저장소 주소가 바뀌었습니다. 기존 아바타의 컴포넌트와 설정은 그대로 사용할 수 있습니다.
+**Windows PC용 VRChat 아바타 최적화 도구** · EFiNA
 
-Windows PC용 VRChat 아바타에 **Auto Optimizer**를 추가하면 SDK 빌드마다 텍스처와 메시를 분석해 NDMF 빌드 복사본을 최적화합니다. Unity에서 결과를 미리 비교하고 별도 프리팹으로 저장할 수도 있습니다.
+아바타에 **Auto Optimizer** 하나만 추가하세요. VRChat SDK로 빌드할 때마다 MSSJ-Feather가 텍스처와 메시를 분석하고, 검증을 통과한 변경만 빌드 복사본에 적용합니다. 원본 아바타와 에셋은 그대로 남습니다.
 
-[설치 페이지](https://ddotjui.github.io/MSSJ-Feather-VPM/) · [0.3.0-beta.10 변경 사항 및 다운로드](https://github.com/DDotJui/MSSJ-Feather-VPM/releases/tag/v0.3.0-beta.10) · [문제 신고](https://github.com/DDotJui/MSSJ-Feather-VPM/issues)
+[**VCC로 설치하기**](https://ddotjui.github.io/MSSJ-Feather-VPM/) · [첫 정식 릴리스 1.0.0](https://github.com/DDotJui/MSSJ-Feather-VPM/releases/tag/v1.0.0) · [문제 신고](https://github.com/DDotJui/MSSJ-Feather-VPM/issues)
 
-## VCC 설치 및 업데이트
+## VCC로 설치하기
 
-1. **VRChat Creator Companion → Settings → Packages → Add Repository**에서 아래 주소를 등록하세요. 이전 주소가 등록되어 있다면 먼저 **Settings → Packages**에서 해당 저장소만 제거하세요. 프로젝트에 설치된 패키지는 유지하세요.
+1. [설치 페이지](https://ddotjui.github.io/MSSJ-Feather-VPM/)에서 **VCC에 저장소 추가**를 누르고 VRChat Creator Companion에서 확인하세요. 직접 등록하려면 **Settings → Packages → Add Repository**에 아래 주소를 입력하세요.
 
    ```text
    https://ddotjui.github.io/MSSJ-Feather-VPM/index.json
    ```
 
-2. **Settings → Packages → Show Pre-Release Packages**를 켜세요.
-3. **Projects → Manage Project**에서 **MSSJ-Feather**의 버전 목록을 열고 `0.3.0-beta.10` 버전으로 설치하거나 업데이트하세요.
+2. **Projects**에서 아바타 프로젝트의 **Manage Project**를 여세요.
+3. **MSSJ-Feather**를 검색하고 **1.0.0**을 설치하세요.
 
-패키지가 보이지 않으면 **Selected Repos**에서 이 저장소를 선택하세요. NDMF를 찾을 수 없다면 [Nadena VPM 목록](https://vpm.nadena.dev/vpm.json)을 추가하세요. 이전 공개 베타인 `0.3.0-beta.9`, `0.3.0-beta.7`, `0.3.0-beta.1`도 목록에 남아 있습니다.
+패키지가 보이지 않으면 **Selected Repos**에서 **MSSJ-Feather**가 선택되어 있는지 확인하세요. NDMF를 찾을 수 없다면 [Nadena VPM 목록](https://vpm.nadena.dev/vpm.json)을 등록하세요.
 
 ## 빌드할 때 자동으로 최적화하기
 
 1. Unity의 Hierarchy에서 **VRC Avatar Descriptor**가 있는 아바타 루트를 선택하세요.
 2. **Add Component → MSSJ-Feather → Auto Optimizer**를 추가하세요.
-3. 평소처럼 VRChat SDK에서 PC용으로 빌드하세요. 업로드 전에 **Build & Test**에서 표정, 의상 토글과 물리 동작을 확인하세요.
+3. VRChat SDK에서 Windows PC용으로 빌드하세요. 업로드 전에는 **Build & Test**로 표정, 의상 토글과 물리 동작을 확인하세요.
 
-중복 텍스처와 단색 맵, 사용하지 않는 lilToon 레이어를 검사하고 애니메이션과 물리 참조를 고려해 불필요한 렌더러와 스킨 본을 정리합니다. 검증을 통과한 변경만 적용하므로 아바타에 따라 절감량이 다릅니다.
+중복 텍스처를 공유하고 단색 맵의 해상도를 줄입니다. 사용하지 않는 lilToon 레이어를 확인하고 애니메이션과 물리 동작에 필요한 참조를 검사해 불필요한 렌더러와 스킨 본을 정리합니다. 절감량은 아바타마다 다릅니다.
 
-원본 상태로 빌드하려면 컴포넌트를 끄거나 제거하세요. 이미 업로드한 아바타에는 다시 업로드해야 반영됩니다. 이전 형식의 프로필이 연결돼 있으면 원본 프로필을 보존하고 자체 최적화로 다시 분석합니다. AAO를 자동으로 추가하거나 실행하지 않습니다. 직접 설정한 다른 NDMF 플러그인은 독립적으로 실행될 수 있습니다.
-
-이전에 직접 저장한 프로필에서 빌드 환경이 바뀌었다는 오류가 발생하면 Inspector에서 **Profile → None**으로 전환하세요. 원본 프로필 파일을 유지한 채 다음 빌드에서 자동으로 다시 분석합니다.
-
-## Gesture Manager에서 확인하기
-
-1. 아바타에 **Auto Optimizer**를 추가하고 씬의 **Gesture Manager**를 활성화하세요.
-2. **Tools → NDM Framework → Apply on Play**와 **Tools → MSSJ-Feather → Optimization Metrics**를 켜세요.
-3. 재생 모드에 들어가서 Gesture Manager로 아바타를 제어하세요. 연결된 아바타의 결과가 한 번 표시됩니다. 재생을 종료하면 편집하던 원본으로 돌아옵니다.
-
-NDMF는 아바타를 연결하기 전에 빌드합니다. 활성 Auto Optimizer가 붙은 아바타가 여러 개면 모두 최적화하므로 재생 진입이 느려질 수 있습니다. 로그는 실제로 제어하는 대상에만 표시됩니다. Gesture Manager는 선택 사항이며 설치하지 않아도 SDK 빌드와 프리팹 저장을 사용할 수 있습니다.
+**원본 상태로 빌드하려면** Auto Optimizer를 끄거나 제거하고 다시 빌드하세요. 이미 업로드한 아바타에는 다시 업로드해야 반영됩니다.
 
 ## 메모리 비교와 프리팹 저장
 
-아바타를 선택하고 **Tools → MSSJ-Feather → Avatar Optimizer**를 여세요. 이 창은 컴포넌트를 추가하지 않아도 사용할 수 있습니다.
+아바타를 선택하고 **Tools → MSSJ-Feather → Avatar Optimizer**를 여세요. 컴포넌트를 추가하기 전에도 이 창에서 결과를 미리 볼 수 있습니다.
 
 | 작업 | 사용 방법 |
 | --- | --- |
 | 전후 비교 | **최적화 미리보기**를 누르고 텍스처·메시별 원본, 최적화 후, 절감량을 확인하세요. **전체**와 **활성만**을 전환하거나 **변경만 보기**로 좁힐 수 있습니다. |
 | 해상도 선택 | **에셋 상세 → 텍스처**에서 중요도에 마우스를 올려 사용처와 근거를 확인하세요. **축소 추천** 또는 드롭다운에서 자동, 원본 유지, 축소 크기를 선택하세요. |
-| 프리팹 생성 | **최적화 프리팹 저장**을 누르면 `Assets/VRCAvatarOptimizer` 아래에 새 프리팹이 저장되고 Hierarchy에 인스턴스가 추가됩니다. |
+| 프리팹 생성 | **최적화 프리팹 저장**을 누르면 프로젝트의 `Assets` 폴더 안에 새 프리팹을 저장하고 Hierarchy에 인스턴스를 추가합니다. |
 
 수동으로 지정한 해상도는 현재 Unity 세션에서 해당 아바타의 미리보기와 새 프리팹에만 적용됩니다. 원본 텍스처의 임포트 설정과 자동 업로드 동작은 유지됩니다. 새 프리팹에는 원본의 Blueprint ID와 Auto Optimizer 컴포넌트가 포함되지 않습니다.
 
@@ -56,6 +46,14 @@ NDMF는 아바타를 연결하기 전에 빌드합니다. 활성 Auto Optimizer�
 **Tools → MSSJ-Feather → Optimization Metrics**에서 표시 여부를 바꿀 수 있습니다. 기본값은 켜짐입니다. SDK·NDMF 빌드 또는 프리팹 저장이 성공하면 결과 창과 Unity Console에서 메모리, 삼각형, 본, PhysBone, Constraint 등 17개 지표를 비교할 수 있습니다. 표시를 꺼도 최적화와 메모리 비교는 계속 동작합니다.
 
 SDK 결과는 번들 빌드 성공 시 표시됩니다. 실제 업로드 완료 여부는 SDK에서 확인하세요. 비교에는 다른 빌드 플러그인의 변경도 포함됩니다. 메모리는 추정치이며 SDK 통계, 인게임 측정값과 차이가 있을 수 있습니다.
+
+## Gesture Manager에서 확인하기
+
+1. 아바타에 **Auto Optimizer**를 추가하고 씬의 **Gesture Manager**를 활성화하세요.
+2. **Tools → NDM Framework → Apply on Play**와 **Tools → MSSJ-Feather → Optimization Metrics**를 켜세요.
+3. 재생 모드에 들어가서 Gesture Manager로 아바타를 제어하세요. 연결된 아바타의 결과가 한 번 표시됩니다. 재생을 종료하면 편집하던 원본으로 돌아옵니다.
+
+NDMF는 아바타를 연결하기 전에 빌드합니다. 활성 Auto Optimizer가 붙은 아바타가 여러 개면 모두 최적화하므로 재생 진입이 느려질 수 있습니다. 로그는 실제로 제어하는 대상에만 표시됩니다. Gesture Manager는 선택 사항이며 설치하지 않아도 SDK 빌드와 프리팹 저장을 사용할 수 있습니다.
 
 ## 검증 환경과 라이선스
 
